@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     // Configuration
-    const BIRTH_DATE = "2005-01-15:-3";
+    const BIRTH_DATE = "2006-04-25:-3";
     const BALLOON_TEXTURE = "assets/media/balloon.png";
     const BALLOON_COUNT = 30;
     const BALLOON_MIN_SIZE = 30;
