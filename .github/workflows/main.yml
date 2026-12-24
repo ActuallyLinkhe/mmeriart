@@ -1,0 +1,64 @@
+name: Deploy to Neocities
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: deploy-to-neocities
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check if deployment is needed
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          LAST_SHA=$(gh api \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/main.yml/runs?status=success&branch=$GITHUB_REF_NAME&per_page=100" \
+            --jq '[.workflow_runs[] | select(.id < '"$GITHUB_RUN_ID"')][0].head_sha // empty')
+
+          if [[ "$LAST_SHA" == "$GITHUB_SHA" ]]; then
+            echo "No new commits. Skipping deployment."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "New commits detected. Deploying website."
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.deploy == 'true'
+        uses: actions/checkout@v4
+
+      - name: Prepare deployment files
+        if: steps.check.outputs.deploy == 'true'
+        run: |
+          mkdir -p deployment
+
+          rsync -a \
+            --exclude='/assets/art/card.psd' \
+            --exclude='/assets/media/pop.mp3' \
+            public/ deployment/
+
+      - name: Deploy to Neocities
+        if: steps.check.outputs.deploy == 'true'
+        uses: bcomnes/deploy-to-neocities@v1
+        with:
+          api_token: ${{ secrets.NEOCITIES_API_KEY }}
+          cleanup: false
+          dist_dir: deployment

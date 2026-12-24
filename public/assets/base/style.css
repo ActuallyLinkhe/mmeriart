@@ -1,0 +1,273 @@
+
+:root {
+    --background: #fff3f6;
+    --surface: #FDF0F2;
+    /* --text: #DC94A1; */
+    --text: #986c63;
+    /* --heading: #F7B6C2; */
+    --heading: #d897ad;
+    --heading2: #f2bdc5;
+    /* --accent: #EA8888; */
+    --accent: #986c63;
+    --border: #EDC2B1;
+    --white: #FFFFFF;
+}
+
+body {
+    /* background: var(--background); */
+    background-color: var(--background);
+    background-image: url(../media/back.png);
+    background-repeat: repeat;
+    color: var(--text);
+    text-shadow: 0px 0px 0px var(--text);
+    font-family: 'Crimson Text', Verdana, Arial;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    margin: 0;
+    text-align: justify;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    background: var(--surface);
+}
+
+footer a {
+    color: var(--heading);
+}
+
+body::-webkit-scrollbar {
+    width: 6px;
+}
+
+body::-webkit-scrollbar-track {
+    background: var(--surface);
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: var(--accent);
+    border-radius: 3px;
+}
+
+#container {
+    max-width: 660px;
+    margin: 20px auto;
+    padding: 0 10px;
+}
+
+header {
+    text-align: center;
+    padding: 16px 8px;
+}
+
+header img {
+    max-width: 100%;
+    height: auto;
+    /* filter: grayscale(100%); */
+}
+
+.site-name {
+    margin-top: 10px;
+    font: 28px 'Homemade apple';
+    letter-spacing: 3px;
+    color: var(--heading);
+}
+
+.slogan {
+    font: italic 12px Georgia, Arial;
+    margin-top: 5px;
+    color: var(--heading2);
+}
+
+nav {
+    text-align: center;
+    padding: 6px 4px;
+    margin-bottom: 10px;
+}
+
+nav a {
+    text-transform: lowercase;
+    letter-spacing: 2px;
+    background: var(--white);
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 6px;
+    margin-right: 4px;
+    font: italic 12px georgia, arial;
+    color: var(--accent);
+    border-radius: 5px;
+}
+
+nav a img {
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+#content {
+    display: flex;
+    gap: 10px;
+    border-top: 1px dotted var(--border);
+    padding-top: 10px;
+}
+
+.sidebar {
+    width: 150px;
+    padding: 4px;
+}
+
+.sidebar > div {
+    margin-bottom: 8px;
+}
+
+.title {
+    font: 16px 'UnifrakturCook';
+    margin-bottom: 4px;
+    color: var(--heading2);
+}
+
+.divider {
+    height: 0;
+    border-bottom: 1px dotted var(--border);
+    margin: 6px 0;
+}
+
+main {
+    flex: 1;
+    padding: 8px;
+    border-left: 1px dotted var(--border);
+    border-right: 1px dotted var(--border);
+}
+
+.main-title {
+    color: var(--heading);
+    font: 20px 'UnifrakturCook';
+    text-transform: lowercase;
+    margin: 0 0 6px;
+    letter-spacing: 2px;
+    line-height: 18px;
+}
+
+footer {
+    border-top: 1px dotted var(--border);
+    text-align: center;
+    padding: 22px 8px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    #content {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .sidebar {
+        width: auto;
+        padding: 4px;
+    }
+
+    main {
+        border-left: none;
+        border-right: none;
+        padding: 8px;
+    }
+
+    nav {
+        font-size: 10px;
+        padding: 6px 4px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        margin: 4px 0;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* Birthday balloon overlay */
+
+#birthday-overlay {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    z-index: 99999;
+}
+
+.birthday-balloon {
+    position: absolute;
+    bottom: -100px;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    animation: birthday-float linear infinite;
+    will-change: transform;
+    image-rendering: pixelated;
+}
+
+@keyframes birthday-float {
+    0% {
+        transform: translate(0, 0) rotate(-8deg);
+    }
+
+    25% {
+        transform: translate(
+            var(--sway), calc(-25vh - 50px)
+        ) rotate(8deg);
+    }
+
+    50% {
+        transform: translate(
+            0, calc(-50vh - 100px)
+        ) rotate(-8deg);
+    }
+
+    75% {
+        transform: translate(
+            var(--sway), calc(-75vh - 150px)
+        ) rotate(8deg);
+    }
+
+    100% {
+        transform: translate(
+            0, calc(-100vh - 200px)
+        ) rotate(-8deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #birthday-overlay {
+        display: none;
+    }
+}
+
+.floating-image {
+    position: fixed;
+    z-index: 99999;
+    animation-name: image-rise;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+}
+
+@keyframes image-rise {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(calc(-100vh - 200px));
+    }
+}
+
+.site-name a:hover {
+    background-color: transparent;
+}
