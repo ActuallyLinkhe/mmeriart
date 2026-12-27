@@ -1,4 +1,5 @@
 ## December 27th, 2026
+- update changelog generation <small>(04:49 AM BRT)</small>
 - added changelog <small>(04:37 AM BRT)</small>
 - updated logo and card art <small>(04:36 AM BRT)</small>
 - custom desktop scrollbar <small>(04:18 AM BRT)</small>
