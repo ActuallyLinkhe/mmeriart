@@ -1,15 +1,13 @@
 name: Update changelog
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: changelog-main
+  group: website-main
   cancel-in-progress: false
 
 jobs:
@@ -33,7 +31,7 @@ jobs:
             if git diff --cached --quiet; then
               exit 0
             fi
-            git commit -m 'chore: regenerate changelog [skip]'
+            git commit -m 'regenerate changelog [skip]'
             if git push origin HEAD:main; then
               exit 0
             fi

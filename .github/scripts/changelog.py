@@ -5,7 +5,7 @@ import subprocess
 
 OUTPUT = Path('public/assets/changelog.md')
 BRT = timezone(timedelta(hours=-3))
-BOT = 'chore: regenerate changelog [skip]'
+BOT = 'regenerate changelog [skip]'
 
 
 def safe(text):
@@ -21,7 +21,7 @@ fields = raw.split('\0')
 commits = []
 for i in range(0, len(fields) - 3, 4):
     stamp, subject, body, _ = fields[i:i+4]
-    if subject == BOT:
+    if "[skip]" in subject.lower():
         continue
     commits.append((int(stamp), subject, body))
 

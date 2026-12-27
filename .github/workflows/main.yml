@@ -6,50 +6,64 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 concurrency:
-  group: deploy-to-neocities
+  group: website-main
   cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Update changelog if needed
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [[ $(git log -1 --format=%s) == 'regenerate changelog [skip]' ]] && [[ -f public/assets/changelog.md ]]; then
+              echo 'Changelog already current.'
+              exit 0
+            fi
+            python3 .github/scripts/changelog.py
+            git add public/assets/changelog.md
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m 'regenerate changelog [skip]'
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          exit 1
+
       - name: Check if deployment is needed
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          LAST_SHA=$(gh api \
-            "repos/$GITHUB_REPOSITORY/actions/workflows/main.yml/runs?status=success&branch=$GITHUB_REF_NAME&per_page=100" \
-            --jq '[.workflow_runs[] | select(.id < '"$GITHUB_RUN_ID"')][0].head_sha // empty')
-
-          if [[ "$LAST_SHA" == "$GITHUB_SHA" ]]; then
-            echo "No new commits. Skipping deployment."
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          SHA=$(git rev-parse HEAD)
+          LAST_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/neocities-deployed" --jq '.object.sha' 2>/dev/null || true)
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch && "$SHA" == "$LAST_SHA" ]]; then
+            echo 'deploy=false' >> "$GITHUB_OUTPUT"
           else
-            echo "New commits detected. Deploying website."
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Checkout repository
-        if: steps.check.outputs.deploy == 'true'
-        uses: actions/checkout@v4
 
       - name: Prepare deployment files
         if: steps.check.outputs.deploy == 'true'
         run: |
           mkdir -p deployment
-
           rsync -a \
             --exclude='/assets/art/card.psd' \
             --exclude='/assets/media/pop.mp3' \
@@ -62,3 +76,7 @@ jobs:
           api_token: ${{ secrets.NEOCITIES_API_KEY }}
           cleanup: false
           dist_dir: deployment
+
+      - name: Record successful deployment
+        if: steps.check.outputs.deploy == 'true'
+        run: git push origin +HEAD:refs/tags/neocities-deployed
