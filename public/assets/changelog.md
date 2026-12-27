@@ -1,4 +1,7 @@
 ## December 27th, 2026
+- added changelog credits <small>(05:16 AM BRT)</small>
+- updated changelog rendering <small>(05:08 AM BRT)</small>
+    - <small>now words that are inbetween two underscores (_) will be rendered in italic. might do a fix for bold and other md tags if i find it necessary later.</small>
 - updated logo and card art _(again)_ <small>(04:54 AM BRT)</small>
 - update changelog generation <small>(04:49 AM BRT)</small>
 - added changelog <small>(04:37 AM BRT)</small>
