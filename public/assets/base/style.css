@@ -1,27 +1,28 @@
-
+/* Theme */
 :root {
     --background: #fff3f6;
     --surface: #FDF0F2;
-    /* --text: #DC94A1; */
+
     --text: #986c63;
-    /* --heading: #F7B6C2; */
+
     --heading: #d897ad;
     --heading2: #f2bdc5;
-    /* --accent: #EA8888; */
+
     --accent: #986c63;
     --border: #EDC2B1;
     --white: #FFFFFF;
-    --main2: #ffcfe824;
+
 }
 
+/* Base styles */
 body {
-    /* background: var(--background); */
+
     background-color: var(--background);
     background-image: url(../media/back.png);
     background-repeat: repeat;
     color: var(--text);
     text-shadow: 0px 0px 0px var(--text);
-    font-family: 'Delius', Verdana, Arial;
+    font-family: 'Delius', Verdana, Arial, sans-serif;
     font-size: 13px;
     line-height: 1.4;
     letter-spacing: 1px;
@@ -32,23 +33,7 @@ body {
     flex-direction: column;
 }
 
-/* @media (width > 600px) {
-    .smalltext {
-        font-size: 12px;
-        letter-spacing: -0.9px;
-    }
-
-    .smalltext2 {
-        font-size: 13px;
-        letter-spacing: -0.8px;
-    }
-    .divider2 {
-        display: none;
-    }
-} */
-
-
-
+/* Text utilities */
 .smalltext {
     font-size: 12px;
     letter-spacing: -0.9px;
@@ -59,20 +44,7 @@ body {
     letter-spacing: -0.8px;
 }
 
-.divider2 {
-    display: none;
-}
-
-.sideleft {
-    text-align: right;
-}
-
-
-
-a.aboutlinks{
-    color: var(--heading);
-}
-
+/* Links */
 a {
     color: var(--accent);
     text-decoration-style: dotted;
@@ -82,10 +54,16 @@ a:hover {
     background: var(--surface);
 }
 
+.site-name a:hover {
+    background-color: transparent;
+}
+
+a.aboutlinks,
 footer a {
     color: var(--heading);
 }
 
+/* Scrollbar */
 body::-webkit-scrollbar {
     width: 6px;
 }
@@ -99,13 +77,15 @@ body::-webkit-scrollbar-thumb {
     border-radius: 3px;
 }
 
+/* Page layout */
 #container {
     max-width: 660px;
-    /* margin: 20px auto; */
+
     margin: auto;
     padding: 0 10px;
 }
 
+/* Header */
 header {
     text-align: center;
     padding: 16px 8px;
@@ -118,17 +98,18 @@ header img {
 
 .site-name {
     margin-top: 10px;
-    font: 28px 'Homemade apple';
+    font: 28px 'Homemade Apple';
     letter-spacing: 3px;
     color: var(--heading);
 }
 
 .slogan {
-    font: italic 12px Georgia, Arial;
+    font: italic 12px Georgia, Arial, serif;
     margin-top: 5px;
     color: var(--heading2);
 }
 
+/* Navigation */
 nav {
     text-align: center;
     padding: 6px 4px;
@@ -143,16 +124,12 @@ nav a {
     align-items: center;
     padding: 4px 6px;
     margin-right: 4px;
-    font: italic 12px georgia, arial;
+    font: italic 12px Georgia, Arial, serif;
     color: var(--accent);
     border-radius: 5px;
 }
 
-nav a img {
-    vertical-align: middle;
-    margin-right: 4px;
-}
-
+/* Content and sidebars */
 #content {
     display: flex;
     gap: 10px;
@@ -186,11 +163,10 @@ main {
     padding: 8px;
     border-left: 1px dotted var(--border);
     border-right: 1px dotted var(--border);
-    /* font-size: 13px;
-    letter-spacing: 15%; */
+
 }
 
-.divider + .main-title{
+.divider + .main-title {
     margin-top: 16px;
 }
 
@@ -203,6 +179,7 @@ main {
     line-height: 18px;
 }
 
+/* Footer */
 footer {
     border-top: 1px dotted var(--border);
     text-align: center;
@@ -210,47 +187,7 @@ footer {
     font-size: 12px;
 }
 
-/* @media (max-width: 600px) {
-    #content {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .sidebar {
-        width: auto;
-        padding: 4px;
-    }
-
-    main {
-        border-left: none;
-        border-right: none;
-        padding: 8px;
-        background-color: var(--main2);
-    }
-
-    nav {
-        font-size: 10px;
-        padding: 6px 4px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    nav a {
-        margin: 4px 0;
-        width: 100%;
-        justify-content: center;
-    }
-    .divider2 {
-        height: 0;
-        border-bottom: 1px dotted var(--border);
-        margin: 6px 0;
-    }
-} */
-
-
-/* Birthday balloon overlay */
-
+/* Birthday balloons */
 #birthday-overlay {
     position: fixed;
     inset: 0;
@@ -307,6 +244,7 @@ footer {
     }
 }
 
+/* Click-triggered hearts */
 .floating-image {
     position: fixed;
     z-index: 99999;

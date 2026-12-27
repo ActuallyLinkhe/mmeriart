@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const BALLOON_MIN_SIZE = 30;
     const BALLOON_MAX_SIZE = 70;
     const BALLOON_OPACITY = 0.7;
-    const FORCE_BIRTHDAY = false
+    const FORCE_BIRTHDAY = false;
 
     const [date, offset] = BIRTH_DATE.split(":");
     const [year, month, day] = date.split("-").map(Number);
@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "(prefers-reduced-motion: reduce)"
     );
 
+    const ageElement = document.getElementById("age");
     let overlay = null;
 
     function random(min, max) {
@@ -81,10 +82,8 @@ document.addEventListener("DOMContentLoaded", () => {
             age--;
         }
 
-        const ageElement = document.getElementById("age");
-
-        if (ageElement) {
-            ageElement.textContent = age;
+        if (ageElement && ageElement.textContent !== String(age)) {
+            ageElement.textContent = String(age);
         }
 
         const isBirthday =

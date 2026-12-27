@@ -13,18 +13,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!buttons.length) return;
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     function random(min, max) {
         return Math.random() * (max - min) + min;
     }
 
     function playSound() {
-    const audio = new Audio(SOUND_FILE);
-    audio.volume = SOUND_VOLUME;
-    audio.play().catch(() => {});
+        const audio = new Audio(SOUND_FILE);
+        audio.volume = SOUND_VOLUME;
+        audio.play().catch(() => {});
     }
 
     function spawnImage() {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (reducedMotion.matches) {
             return;
         }
 
