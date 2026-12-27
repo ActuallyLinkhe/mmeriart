@@ -11,9 +11,20 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Aclonica&family=Delius&family=Homemade+Apple&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="assets/base/style.css">
+
         <script src="assets/base/age.js" defer></script>
         <script src="assets/base/float.js" defer></script>
         <script src="assets/base/changelog.js" defer></script>
+
+        <script>
+            (() => {
+                const navigation = performance.getEntriesByType("navigation")[0];
+
+                if (navigation && navigation.type !== "reload") {
+                    location.reload(true);
+                }
+            })();
+        </script>
 
         <link rel="canonical" href="https://mmeriart.neocities.org/" />
 
