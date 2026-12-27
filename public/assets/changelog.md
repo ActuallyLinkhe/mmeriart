@@ -1,4 +1,5 @@
 ## December 27th, 2026
+- updated favicon <small>(06:02 AM BRT)</small>
 - added a force refresh on every initial page load <small>(05:34 AM BRT)</small>
 - changelog popup now also uses the custom scroll bar <small>(05:20 AM BRT)</small>
 - added changelog credits <small>(05:16 AM BRT)</small>
