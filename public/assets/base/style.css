@@ -44,6 +44,10 @@ body {
     letter-spacing: -0.8px;
 }
 
+.smallfooter{
+    font-size: 10px;
+}
+
 /* Links */
 a {
     color: var(--accent);
@@ -280,4 +284,60 @@ footer {
             scrollbar-color: color-mix(in srgb, var(--heading) 80%, transparent) transparent;
         }
     }
+}
+/* Changelog popup */
+#changelog-dialog {
+    box-sizing: border-box;
+    width: 440px;
+    max-width: calc(100% - 32px);
+    max-height: 75dvh;
+    padding: 16px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: left;
+    overflow: auto;
+}
+
+#changelog-dialog::backdrop {
+    background: rgb(0 0 0 / 25%);
+}
+
+.changelog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px dotted var(--border);
+    padding-bottom: 8px;
+}
+
+.changelog-header h2 {
+    margin: 0;
+    font: 20px 'Aclonica';
+    color: var(--heading);
+}
+
+.changelog-header button {
+    background: transparent;
+    border: 0;
+    color: var(--heading);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#changelog-content h3 {
+    color: var(--heading);
+    font-size: 14px;
+    margin: 12px 0 4px;
+}
+
+#changelog-content ul {
+    margin: 4px 0 10px;
+    padding-left: 20px;
+}
+
+#changelog-content li {
+    overflow-wrap: anywhere;
+    margin-bottom: 4px;
 }

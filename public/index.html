@@ -13,6 +13,7 @@
         <link rel="stylesheet" href="assets/base/style.css">
         <script src="assets/base/age.js" defer></script>
         <script src="assets/base/float.js" defer></script>
+        <script src="assets/base/changelog.js" defer></script>
 
         <link rel="canonical" href="https://mmeriart.neocities.org/" />
 
@@ -126,8 +127,20 @@
             <!-- Do not remove the credits if you use this free layout! thank you. -->
 
             <footer>
-                Original layout made by <a href="https://itinerae.org" target="_blank" rel="noopener">Itinerae</a>. <br> Edits and additional code by <a href="https://actuallylinkhe.neocities.org" target="_blank" rel="noopener">Linkhe</a>. <br> All art by <a href="#" class="float-button">me.</a>
+                Original layout made by <a href="https://itinerae.org" target="_blank" rel="noopener">Itinerae</a>. <br>
+                Edits and additional code by <a href="https://actuallylinkhe.neocities.org" target="_blank" rel="noopener">Linkhe</a>. <br>
+                All art by <a href="#" class="float-button">me.</a> <br>
+                <a href="assets/changelog.md" id="changelog-link" class="smallfooter">changelog</a>
             </footer>
         </div>
+        <dialog id="changelog-dialog" aria-labelledby="changelog-title">
+            <div class="changelog-header">
+                <h2 id="changelog-title">changelog</h2>
+                <form method="dialog">
+                    <button aria-label="Close changelog">×</button>
+                </form>
+            </div>
+            <div id="changelog-content" aria-live="polite"></div>
+        </dialog>
     </body>
 </html>
