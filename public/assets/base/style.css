@@ -48,6 +48,15 @@ body {
     font-size: 10px;
 }
 
+.smalltitle{
+    font-size: 15px;
+}
+
+a.smalltitle{
+    color: var(--heading);
+}
+
+
 /* Links */
 a {
     color: var(--accent);
