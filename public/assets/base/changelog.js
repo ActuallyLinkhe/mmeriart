@@ -9,6 +9,22 @@ function decodeText(text) {
     })[entity]);
 }
 
+function appendFormattedText(element, text) {
+    const decoded = decodeText(text);
+    const pattern = /(?<![\w_])_([^_\n]+)_(?![\w_])/g;
+    let offset = 0;
+
+    for (const match of decoded.matchAll(pattern)) {
+        element.append(document.createTextNode(decoded.slice(offset, match.index)));
+        const em = document.createElement('em');
+        em.textContent = match[1];
+        element.append(em);
+        offset = match.index + match[0].length;
+    }
+
+    element.append(document.createTextNode(decoded.slice(offset)));
+}
+
 function renderChangelog(markdown) {
     const fragment = document.createDocumentFragment();
     let list;
@@ -24,7 +40,7 @@ function renderChangelog(markdown) {
         } else if (list && line.startsWith('- ')) {
             item = document.createElement('li');
             const match = line.slice(2).match(/^(.*) <small>(.*)<\/small>$/);
-            item.textContent = decodeText(match ? match[1] : line.slice(2));
+            appendFormattedText(item, match ? match[1] : line.slice(2));
             if (match) {
                 const time = document.createElement('small');
                 time.textContent = ' ' + decodeText(match[2]);
@@ -39,7 +55,7 @@ function renderChangelog(markdown) {
             }
             const detail = document.createElement('li');
             const small = document.createElement('small');
-            small.textContent = decodeText(line.slice(13, -8));
+            appendFormattedText(small, line.slice(13, -8));
             detail.append(small);
             details.append(detail);
         }
