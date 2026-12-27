@@ -11,6 +11,7 @@
     --accent: #986c63;
     --border: #EDC2B1;
     --white: #FFFFFF;
+    --main2: #ffcfe824;
 }
 
 body {
@@ -26,11 +27,55 @@ body {
     letter-spacing: 1px;
     margin: 0;
     text-align: justify;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* @media (width > 600px) {
+    .smalltext {
+        font-size: 12px;
+        letter-spacing: -0.9px;
+    }
+
+    .smalltext2 {
+        font-size: 13px;
+        letter-spacing: -0.8px;
+    }
+    .divider2 {
+        display: none;
+    }
+} */
+
+
+
+.smalltext {
+    font-size: 12px;
+    letter-spacing: -0.9px;
+}
+
+.smalltext2 {
+    font-size: 13px;
+    letter-spacing: -0.8px;
+}
+
+.divider2 {
+    display: none;
+}
+
+.sideleft {
+    text-align: right;
+}
+
+
+
+a.aboutlinks{
+    color: var(--heading);
 }
 
 a {
     color: var(--accent);
-    text-decoration: none;
+    text-decoration-style: dotted;
 }
 
 a:hover {
@@ -56,7 +101,8 @@ body::-webkit-scrollbar-thumb {
 
 #container {
     max-width: 660px;
-    margin: 20px auto;
+    /* margin: 20px auto; */
+    margin: auto;
     padding: 0 10px;
 }
 
@@ -140,6 +186,12 @@ main {
     padding: 8px;
     border-left: 1px dotted var(--border);
     border-right: 1px dotted var(--border);
+    /* font-size: 13px;
+    letter-spacing: 15%; */
+}
+
+.divider + .main-title{
+    margin-top: 16px;
 }
 
 .main-title {
@@ -158,7 +210,7 @@ footer {
     font-size: 12px;
 }
 
-@media (max-width: 600px) {
+/* @media (max-width: 600px) {
     #content {
         flex-direction: column;
         gap: 12px;
@@ -173,6 +225,7 @@ footer {
         border-left: none;
         border-right: none;
         padding: 8px;
+        background-color: var(--main2);
     }
 
     nav {
@@ -188,7 +241,12 @@ footer {
         width: 100%;
         justify-content: center;
     }
-}
+    .divider2 {
+        height: 0;
+        border-bottom: 1px dotted var(--border);
+        margin: 6px 0;
+    }
+} */
 
 
 /* Birthday balloon overlay */
