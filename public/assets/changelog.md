@@ -1,4 +1,5 @@
 ## December 27th, 2026
+- changelog popup now also uses the custom scroll bar <small>(05:20 AM BRT)</small>
 - added changelog credits <small>(05:16 AM BRT)</small>
 - updated changelog rendering <small>(05:08 AM BRT)</small>
     - <small>now words that are inbetween two underscores (_) will be rendered in italic. might do a fix for bold and other md tags if i find it necessary later.</small>
