@@ -450,7 +450,7 @@ nav a.active {
 
 /* Image lightbox */
 #commissions .art-examples img,
-#commissions.art-examples2 img,
+#commissions .art-examples2 img,
 #gallery .art-examples img {
     cursor: zoom-in;
 }
