@@ -81,38 +81,11 @@
         content.replaceChildren(fragment);
     }
 
-    link.addEventListener('click', async (event) => {
-        event.preventDefault();
-        dialog.showModal();
-
-        content.textContent = 'Loading terms of service…';
-
-        try {
-            const response = await fetch(link.href, {
-                cache: 'no-cache'
-            });
-
-            if (!response.ok) {
-                throw new Error('Terms of service unavailable');
-            }
-
-            renderMarkdown(await response.text());
-        } catch {
-            content.textContent =
-                'Could not load the terms of service. Please try again later.';
-        }
-    });
-
-    dialog.addEventListener('click', (event) => {
-        if (event.target !== dialog) return;
-
-        const rect = dialog.getBoundingClientRect();
-
-        if (event.clientX < rect.left ||
-            event.clientX > rect.right ||
-            event.clientY < rect.top ||
-            event.clientY > rect.bottom) {
-            dialog.close();
-        }
+    setupTextPopup({
+        link,
+        dialog,
+        content,
+        label: 'terms of service',
+        render: renderMarkdown
     });
 })();

@@ -11,12 +11,10 @@
     --accent: #986c63;
     --border: #EDC2B1;
     --white: #FFFFFF;
-
 }
 
 /* Base styles */
 body {
-
     background-color: var(--background);
     background-image: url(../media/back.png);
     background-repeat: repeat;
@@ -49,19 +47,19 @@ body {
     letter-spacing: 0.1px;
 }
 
-.smallfooter{
+.smallfooter {
     font-size: 10px;
 }
 
-.smalltitle{
+.smalltitle {
     font-size: 15px;
 }
 
-.smalltitle2{
+.smalltitle2 {
     font-size: 9px;
 }
 
-a.smalltitle{
+a.smalltitle {
     color: var(--heading);
 }
 
@@ -93,7 +91,6 @@ footer a {
 /* Page layout */
 #container {
     max-width: 660px;
-
     margin: auto;
     padding: 0 10px;
 }
@@ -176,7 +173,6 @@ main {
     padding: 8px;
     border-left: 1px dotted var(--border);
     border-right: 1px dotted var(--border);
-
 }
 
 .divider + .main-title {
@@ -276,10 +272,6 @@ footer {
     }
 }
 
-.site-name a:hover {
-    background-color: transparent;
-}
-
 /* Desktop scrollbar */
 @media (hover: hover) and (pointer: fine) {
     html::-webkit-scrollbar,
@@ -314,7 +306,7 @@ footer {
     }
 }
 
-/* Changelog popup */
+/* Shared text popups */
 :is(#changelog-dialog, #tos-dialog) {
     box-sizing: border-box;
     width: 440px;
@@ -385,7 +377,6 @@ nav a.active {
     margin: 8px 0;
 }
 
-#tos-content h3,
 #tos-content h4,
 #tos-content h5,
 #tos-content h6 {
@@ -405,47 +396,49 @@ nav a.active {
 }
 
 /* Commission art examples */
- .art-examples,
- .art-examples2 {
+.art-examples,
+.art-examples2 {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px;
 }
 
- .art-examples figure {
+.art-examples figure,
+.art-examples2 figure {
+    margin: 0;
+    text-align: center;
+}
+
+.art-examples figure {
     width: 155px;
-    margin: 0;
-    text-align: center;
 }
 
- .art-examples2 figure {
+.art-examples2 figure {
     width: 115px;
-    margin: 0;
-    text-align: center;
 }
 
- .art-examples img,
- .art-examples2 img {
+.art-examples img,
+.art-examples2 img {
     display: block;
     width: 100%;
     height: auto;
 }
 
- .art-examples figcaption,
- .art-examples2 figcaption {
+.art-examples figcaption,
+.art-examples2 figcaption {
     font-size: 11px;
     font-weight: normal;
     letter-spacing: 0;
     margin-top: 3px;
 }
 
-#commissions main {
+#commissions main,
+#gallery main {
     border-right: none;
 }
 
 #gallery main {
-    border-right: none;
     border-left: none;
 }
 
@@ -457,7 +450,7 @@ nav a.active {
 
 /* Image lightbox */
 #commissions .art-examples img,
-#commissions .art-examples2 img,
+#commissions.art-examples2 img,
 #gallery .art-examples img {
     cursor: zoom-in;
 }

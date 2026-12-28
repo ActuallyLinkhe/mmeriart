@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     // Configuration
     const BIRTH_DATE = "2006-04-25:-3";

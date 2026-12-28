@@ -5,7 +5,6 @@ import subprocess
 
 OUTPUT = Path('public/assets/changelog.md')
 BRT = timezone(timedelta(hours=-3))
-BOT = 'regenerate changelog [skip]'
 
 
 def safe(text):
