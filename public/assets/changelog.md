@@ -1,4 +1,8 @@
 ## December 28th, 2026
+- small corrections <small>(07:34 AM BRT)</small>
+    - <small>fixed bust example art</small>
+    - <small>fixed chibi full-body listing</small>
+- fixed hovering over style images not changing cursor to zoom <small>(07:05 AM BRT)</small>
 - general code cleanup and optimized markdown handling <small>(07:00 AM BRT)</small>
 - added the ability to zoom in on images <small>(06:54 AM BRT)</small>
     - <small>applies to gallery and commissions tab only</small>
