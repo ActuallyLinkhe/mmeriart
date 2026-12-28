@@ -1,4 +1,14 @@
 ## December 28th, 2026
+- general code cleanup and optimized markdown handling <small>(07:00 AM BRT)</small>
+- added the ability to zoom in on images <small>(06:54 AM BRT)</small>
+    - <small>applies to gallery and commissions tab only</small>
+- added gallery <small>(06:42 AM BRT)</small>
+- readded kofi link <small>(06:26 AM BRT)</small>
+- added comission page <small>(06:21 AM BRT)</small>
+    - <small>price list</small>
+    - <small>terms of service pop up</small>
+    - <small>art examples for each of the price listed items</small>
+- added support for multiple pages <small>(03:32 AM BRT)</small>
 - updated logo art, card and favicon <small>(12:21 AM BRT)</small>
 
 ## December 27th, 2026
