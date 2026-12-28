@@ -1,3 +1,6 @@
+## December 28th, 2026
+- updated logo art, card and favicon <small>(12:21 AM BRT)</small>
+
 ## December 27th, 2026
 - updated favicon <small>(06:02 AM BRT)</small>
 - added a force refresh on every initial page load <small>(05:34 AM BRT)</small>
