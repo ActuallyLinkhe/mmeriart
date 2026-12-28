@@ -17,6 +17,7 @@
         <script src="assets/base/changelog.js" defer></script>
         <script src="assets/base/pages.js" defer></script>
         <script src="assets/base/tos.js" defer></script>
+        <script src="assets/base/lightbox.js" defer></script>
 
         <script>
             (() => {
@@ -176,7 +177,7 @@
                 </aside>
 
                 <main>
-                    <div class="main-title">Art examples</div>
+                    <div class="main-title">Art examples <span class="smallertitle">(click on the images to zoom)</span></div>
 
                     <div class="art-examples">
                         <figure>
@@ -314,5 +315,10 @@
             </div>
             <div id="tos-content"></div>
         </dialog>
+
+        <dialog id="image-lightbox" aria-label="Artwork preview">
+            <img id="lightbox-image" alt="">
+        </dialog>
+
     </body>
 </html>
