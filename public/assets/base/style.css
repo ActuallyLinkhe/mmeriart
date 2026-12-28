@@ -129,7 +129,7 @@ nav a {
 }
 
 /* Content and sidebars */
-#content {
+.content {
     display: flex;
     gap: 10px;
     border-top: 1px dotted var(--border);
@@ -355,4 +355,13 @@ footer {
 #changelog-content li {
     overflow-wrap: anywhere;
     margin-bottom: 4px;
+}
+
+/* Page switching */
+.page[hidden] {
+    display: none !important;
+}
+
+nav a.active {
+    background: var(--heading2);
 }

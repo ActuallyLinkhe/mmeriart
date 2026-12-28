@@ -15,6 +15,7 @@
         <script src="assets/base/age.js" defer></script>
         <script src="assets/base/float.js" defer></script>
         <script src="assets/base/changelog.js" defer></script>
+        <script src="assets/base/pages.js" defer></script>
 
         <script>
             (() => {
@@ -64,11 +65,15 @@
             </header>
 
             <nav>
-                <a href="https://forms.gle/2mXK5BZfzSDf3rZG7" target="_blank" rel="noopener">commission form</a>
-                <a href="https://ko-fi.com/mmeriart" target="_blank" rel="noopener">ko-fi</a>
+                <!-- <a href="https://forms.gle/2mXK5BZfzSDf3rZG7" target="_blank" rel="noopener">commission form</a>
+                <a href="https://ko-fi.com/mmeriart" target="_blank" rel="noopener">ko-fi</a> -->
+                <a href="#home">home</a>
+                <a href="#commissions">commissions</a>
+                <a href="#art">art</a>
             </nav>
 
-            <div id="content">
+            <section class="page" id="home">
+            <div class="content">
                 <aside class="sidebar">
                     <div class="title">basic info</div>
                     <span id="age"></span>yrs - April 2006<br>
@@ -134,6 +139,19 @@
                     <span class="smalltext2">Strawberry Flavored Dreams</span>
                 </aside>
             </div>
+            </section>
+
+            <section class="page" id="commissions" hidden>
+            <div class="content">
+                test
+            </div>
+            </section>
+
+            <section class="page" id="art" hidden>
+            <div class="content">
+                test
+            </div>
+            </section>
 
             <!-- Do not remove the credits if you use this free layout! thank you. -->
 
