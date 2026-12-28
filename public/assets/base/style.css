@@ -44,6 +44,11 @@ body {
     letter-spacing: -0.8px;
 }
 
+.smalltext3 {
+    font-size: 13px;
+    letter-spacing: 0.1px;
+}
+
 .smallfooter{
     font-size: 10px;
 }
@@ -52,10 +57,19 @@ body {
     font-size: 15px;
 }
 
+.smalltitle2{
+    font-size: 9px;
+}
+
 a.smalltitle{
     color: var(--heading);
 }
 
+.smallertitle {
+    font: 14px 'Aclonica';
+    margin-bottom: 4px;
+    color: var(--heading2);
+}
 
 /* Links */
 a {
@@ -269,31 +283,31 @@ footer {
 /* Desktop scrollbar */
 @media (hover: hover) and (pointer: fine) {
     html::-webkit-scrollbar,
-    #changelog-dialog::-webkit-scrollbar {
+    :is(#changelog-dialog, #tos-dialog)::-webkit-scrollbar {
         width: 6px;
         height: 6px;
     }
 
     html::-webkit-scrollbar-track,
-    #changelog-dialog::-webkit-scrollbar-track {
+    :is(#changelog-dialog, #tos-dialog)::-webkit-scrollbar-track {
         background: transparent;
     }
 
     html::-webkit-scrollbar-thumb,
-    #changelog-dialog::-webkit-scrollbar-thumb {
+    :is(#changelog-dialog, #tos-dialog)::-webkit-scrollbar-thumb {
         background: color-mix(in srgb, var(--heading) 100%, transparent);
         border-radius: 999px;
     }
 
     html::-webkit-scrollbar-thumb:hover,
-    #changelog-dialog::-webkit-scrollbar-thumb:hover {
+    :is(#changelog-dialog, #tos-dialog)::-webkit-scrollbar-thumb:hover {
         background: color-mix(in srgb, var(--heading) 50%, transparent);
     }
 
     /* Firefox fallback */
     @supports not selector(::-webkit-scrollbar) {
         html,
-        #changelog-dialog {
+        :is(#changelog-dialog, #tos-dialog) {
             scrollbar-width: thin;
             scrollbar-color: color-mix(in srgb, var(--heading) 80%, transparent) transparent;
         }
@@ -301,7 +315,7 @@ footer {
 }
 
 /* Changelog popup */
-#changelog-dialog {
+:is(#changelog-dialog, #tos-dialog) {
     box-sizing: border-box;
     width: 440px;
     max-width: calc(100% - 32px);
@@ -315,7 +329,7 @@ footer {
     overflow: auto;
 }
 
-#changelog-dialog::backdrop {
+:is(#changelog-dialog, #tos-dialog)::backdrop {
     background: rgb(0 0 0 / 25%);
 }
 
@@ -341,18 +355,18 @@ footer {
     cursor: pointer;
 }
 
-#changelog-content h3 {
+:is(#changelog-content, #tos-content) h3 {
     color: var(--heading);
     font-size: 14px;
     margin: 12px 0 4px;
 }
 
-#changelog-content ul {
+:is(#changelog-content, #tos-content) ul {
     margin: 4px 0 10px;
     padding-left: 20px;
 }
 
-#changelog-content li {
+:is(#changelog-content, #tos-content) li {
     overflow-wrap: anywhere;
     margin-bottom: 4px;
 }
@@ -364,4 +378,79 @@ footer {
 
 nav a.active {
     background: var(--heading2);
+}
+
+/* Terms of service */
+#tos-content p {
+    margin: 8px 0;
+}
+
+#tos-content h3,
+#tos-content h4,
+#tos-content h5,
+#tos-content h6 {
+    color: var(--heading);
+    margin: 12px 0 4px;
+}
+
+#tos-content ol {
+    margin: 4px 0 10px;
+    padding-left: 20px;
+}
+
+#tos-content hr {
+    border: 0;
+    border-bottom: 1px dotted var(--border);
+    margin: 12px 0;
+}
+
+/* Commission art examples */
+ .art-examples,
+ .art-examples2 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+ .art-examples figure {
+    width: 155px;
+    margin: 0;
+    text-align: center;
+}
+
+ .art-examples2 figure {
+    width: 115px;
+    margin: 0;
+    text-align: center;
+}
+
+ .art-examples img,
+ .art-examples2 img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+ .art-examples figcaption,
+ .art-examples2 figcaption {
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 0;
+    margin-top: 3px;
+}
+
+#commissions main {
+    border-right: none;
+}
+
+#gallery main {
+    border-right: none;
+    border-left: none;
+}
+
+.extras {
+    font-size: 13px;
+    letter-spacing: 0px;
+    text-align: justify;
 }
